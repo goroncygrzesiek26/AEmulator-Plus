@@ -63,6 +63,10 @@ android {
 
     // skinAssets/skins: the device skin themes bundled with the app (see VmThemes.skins)
     sourceSets["main"].assets.setSrcDirs(listOf(engineOut, legalAssetsDir, file("src/main/skinAssets")))
+    // NovaVM runs its own unit tests. The engine's legacy test sources depend on
+    // kotlin-test and contain duplicate file names, so they are not compiled in
+    // library mode.
+    sourceSets["test"].java.setSrcDirs(emptyList<String>())
 
     packaging {
         // исполняемые файлы движка лежат как lib*.so и должны распаковываться на диск
