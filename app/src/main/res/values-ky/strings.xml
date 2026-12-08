@@ -565,7 +565,7 @@
     <string name="vs_soc">Конокко билдирилген чип (SoC)</string>
     <string name="vs_soc_sub">/proc/cpuinfo жана /sys/devices/soc0 ичине, ошондой эле ro.board.platform (бардык Android версиялары) жана ro.soc.model / ro.soc.manufacturer (Android 12+) касиеттерине жазылат. Ядро саны жана CPU жыштыктары ага байланыштуу. Виртуалдык машинаны толук кайра иштеткенден кийин күчүнө кирет.</string>
     <string name="vs_soc_default">Демейки (%1$s)</string>
-    <string name="vs_soc_host">Бул түзмөк (бул телефон)</string>
+    <string name="vs_soc_host">Демейки</string>
     <string name="vs_soc_custom">Өзүнүкү</string>
     <string name="vs_soc_preset">Даяр топтом</string>
     <string name="vs_soc_preset_title">Чип тандаңыз</string>

@@ -554,7 +554,7 @@
     <string name="vs_soc">Układ (SoC) zgłaszany gościowi</string>
     <string name="vs_soc_sub">Zapisywany do /proc/cpuinfo i /sys/devices/soc0 oraz właściwości ro.board.platform (każda wersja Androida) i ro.soc.model / ro.soc.manufacturer (Android 12+). Liczba rdzeni i częstotliwości CPU idą za nim. Działa po pełnym restarcie maszyny wirtualnej.</string>
     <string name="vs_soc_default">Domyślny (%1$s)</string>
-    <string name="vs_soc_host">To urządzenie (ten telefon)</string>
+    <string name="vs_soc_host">Domyślny</string>
     <string name="vs_soc_custom">Własny</string>
     <string name="vs_soc_preset">Gotowy zestaw</string>
     <string name="vs_soc_preset_title">Wybierz układ</string>

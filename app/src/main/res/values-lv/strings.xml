@@ -564,7 +564,7 @@
     <string name="vs_soc">Viesim ziņotais mikroshēmojums (SoC)</string>
     <string name="vs_soc_sub">Ierakstīts /proc/cpuinfo un /sys/devices/soc0, kā arī īpašībās ro.board.platform (visas Android versijas) un ro.soc.model / ro.soc.manufacturer (Android 12+). Kodolu skaits un CPU frekvences tam seko. Stājas spēkā pēc pilnas virtuālās mašīnas pārstartēšanas.</string>
     <string name="vs_soc_default">Noklusējums (%1$s)</string>
-    <string name="vs_soc_host">Šī ierīce (šis tālrunis)</string>
+    <string name="vs_soc_host">Noklusējums</string>
     <string name="vs_soc_custom">Individuāls</string>
     <string name="vs_soc_preset">Gatavs komplekts</string>
     <string name="vs_soc_preset_title">Izvēlieties mikroshēmojumu</string>

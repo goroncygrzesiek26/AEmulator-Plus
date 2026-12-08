@@ -554,7 +554,7 @@
     <string name="vs_soc">Konuğa bildirilen yonga (SoC)</string>
     <string name="vs_soc_sub">/proc/cpuinfo ve /sys/devices/soc0 dosyalarına, ayrıca ro.board.platform (tüm Android sürümleri) ve ro.soc.model / ro.soc.manufacturer (Android 12+) özniteliklerine yazılır. Çekirdek sayısı ve CPU frekansları buna göre belirlenir. Sanal makinenin tam yeniden başlatılmasından sonra geçerli olur.</string>
     <string name="vs_soc_default">Varsayılan (%1$s)</string>
-    <string name="vs_soc_host">Bu cihaz (bu telefon)</string>
+    <string name="vs_soc_host">Varsayılan</string>
     <string name="vs_soc_custom">Özel</string>
     <string name="vs_soc_preset">Hazır set</string>
     <string name="vs_soc_preset_title">Yonga seçin</string>

@@ -554,7 +554,7 @@
     <string name="vs_soc">تراشه (SoC) اعلام‌شده به مهمان</string>
     <string name="vs_soc_sub">در /proc/cpuinfo و /sys/devices/soc0 و نیز ویژگی‌های ro.board.platform (همهٔ نسخه‌های اندروید) و ro.soc.model / ro.soc.manufacturer (اندروید ۱۲+) نوشته می‌شود. تعداد هسته‌ها و فرکانس‌های پردازنده از آن پیروی می‌کنند. پس از راه‌اندازی مجدد کامل ماشین مجازی اعمال می‌شود.</string>
     <string name="vs_soc_default">پیش‌فرض (%1$s)</string>
-    <string name="vs_soc_host">این دستگاه (این گوشی)</string>
+    <string name="vs_soc_host">پیش‌فرض</string>
     <string name="vs_soc_custom">سفارشی</string>
     <string name="vs_soc_preset">مجموعهٔ آماده</string>
     <string name="vs_soc_preset_title">تراشه را انتخاب کنید</string>

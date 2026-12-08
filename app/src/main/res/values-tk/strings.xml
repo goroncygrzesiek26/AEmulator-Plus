@@ -565,7 +565,7 @@
     <string name="vs_soc">Myhmana beýan edilýän çip (SoC)</string>
     <string name="vs_soc_sub">/proc/cpuinfo we /sys/devices/soc0 içine, şeýle hem ro.board.platform (äçhli Android görnüşleri) we ro.soc.model / ro.soc.manufacturer (Android 12+) häsiýetlerine ýazylýar. Ýadro sany we CPU ýygylyklary oňa eýerýär. Wirtual maşyny doly täzeden işe goýberenden soň güýje girýär.</string>
     <string name="vs_soc_default">Bellenen (%1$s)</string>
-    <string name="vs_soc_host">Bu enjam (bu telefon)</string>
+    <string name="vs_soc_host">Bellenen</string>
     <string name="vs_soc_custom">Öz</string>
     <string name="vs_soc_preset">Taýyn toplum</string>
     <string name="vs_soc_preset_title">Çip saýlaň</string>

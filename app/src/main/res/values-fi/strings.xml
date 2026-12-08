@@ -563,7 +563,7 @@
     <string name="vs_soc">Vieraalle ilmoitettu piiri (SoC)</string>
     <string name="vs_soc_sub">Kirjoitetaan tiedostoon /proc/cpuinfo ja /sys/devices/soc0 sekä ominaisuuksiin ro.board.platform (kaikki Android-versiot) ja ro.soc.model / ro.soc.manufacturer (Android 12+). Ydinten määrä ja CPU-taajuudet seuraavat sitä. Astuu voimaan virtuaalikoneen täyden uudelleenkäynnistyksen jälkeen.</string>
     <string name="vs_soc_default">Oletus (%1$s)</string>
-    <string name="vs_soc_host">Tämä laite (tämä puhelin)</string>
+    <string name="vs_soc_host">Oletus</string>
     <string name="vs_soc_custom">Oma</string>
     <string name="vs_soc_preset">Valmis sarja</string>
     <string name="vs_soc_preset_title">Valitse piiri</string>

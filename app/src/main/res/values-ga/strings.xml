@@ -567,7 +567,7 @@
     <string name="vs_soc">An sliseog (SoC) a fhógraítear don aíonna</string>
     <string name="vs_soc_sub">Scríobhtar é in /proc/cpuinfo agus in /sys/devices/soc0, agus sna hairíonna ro.board.platform (gach leagan Android) agus ro.soc.model / ro.soc.manufacturer (Android 12+). Leanann líon na gcroí agus minicíochtaí LAP é. Beidh feidhm aige tar éis athlascadh iomlán an mheaisín fhíorúil.</string>
     <string name="vs_soc_default">Réamhshocrú (%1$s)</string>
-    <string name="vs_soc_host">An gléas seo (an guthán seo)</string>
+    <string name="vs_soc_host">Réamhshocrú</string>
     <string name="vs_soc_custom">Saincheaptha</string>
     <string name="vs_soc_preset">Tacar réidh</string>
     <string name="vs_soc_preset_title">Roghnaigh sliseog</string>

@@ -477,6 +477,17 @@ a 3.18 phone. Runners 21-30 do not use `kfeat.h` and were not changed.
   socket and a `halConfig` per slot. `GuestVm.kt`: the second modem is created on Android 4.4 and newer, and the telephony properties carry
   the real slot count (2) instead of 1 on Android 10+.
 
+## 2026-12-08: zygote exit 137 on MediaTek firmware (NativeCheck "not mtk"), dpfd log flood
+
+- `SocProfile.kt` (`firmwareChipId`), `SocPresetTable.kt` (new MT6589 row), `TreeFixer.kt`: a VM whose SoC setting is on its default now reports the
+  MediaTek chip a MediaTek firmware is built for (from `ro.mediatek.platform` / `ro.board.platform` and the `*.mtNNNN.so` HAL names) instead of the phone's
+  own chip. MediaTek's `NativeCheck.checkMtk` threw "error - not mtk", the settings provider did not start, system_server died and zygote exited with 137
+  (BLU Life One, MT6589). A chip chosen in the VM settings (a preset or the custom chip) is always used as it is.
+- `SettingsSheet.kt`, `SocProfile.kt`, `GuestImage.kt`, `strings` (all locales): the SoC setting's "Host" entry is now called "Default" and stores the blank default;
+  an older stored "host" is read as Default. Default is what the firmware needs (see above), else the phone's own chip. The phone's own chip can no longer be forced on a MediaTek firmware.
+- `InitPlan.kt`: `dpfd` (MediaTek display-processor daemon) is skipped like `mdpd`: it retried a missing MDP ioctl with no pause (1.1 million log lines, 176 MB of dev/log/main).
+- Not built with Gradle and not run on a device or in qemu.
+
 ## 2026-12-08: zygote crash on 1.x/2.x guests with Bluetooth off
 
 `GuestVm.startService` now gives the zygote of the qemu engines `DBUS_FATAL_WARNINGS=0` (as `DHD_ENV_DBUS_FATAL_WARNINGS`). The

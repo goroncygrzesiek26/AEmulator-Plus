@@ -566,7 +566,7 @@
     <string name="vs_soc">Čip (SoC) hlásený hosťovi</string>
     <string name="vs_soc_sub">Zapisuje sa do /proc/cpuinfo a /sys/devices/soc0 a do vlastností ro.board.platform (každá verzia Androidu) a ro.soc.model / ro.soc.manufacturer (Android 12+). Počet jadier a frekvencie CPU sa ním riadia. Prejaví sa po úplnom reštarte virtuálneho stroja.</string>
     <string name="vs_soc_default">Predvolené (%1$s)</string>
-    <string name="vs_soc_host">Toto zariadenie (tento telefón)</string>
+    <string name="vs_soc_host">Predvolené</string>
     <string name="vs_soc_custom">Vlastná</string>
     <string name="vs_soc_preset">Hotová sada</string>
     <string name="vs_soc_preset_title">Vyberte čip</string>

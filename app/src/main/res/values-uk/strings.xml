@@ -554,7 +554,7 @@
     <string name="vs_soc">Чип (SoC), який повідомляється гостю</string>
     <string name="vs_soc_sub">Записується в /proc/cpuinfo і /sys/devices/soc0, а також у властивості ro.board.platform (усі версії Android) і ro.soc.model / ro.soc.manufacturer (Android 12+). Кількість ядер і частоти CPU йдуть за ним. Застосовується після повного перезапуску віртуальної машини.</string>
     <string name="vs_soc_default">За замовчуванням (%1$s)</string>
-    <string name="vs_soc_host">Цей пристрій (цей телефон)</string>
+    <string name="vs_soc_host">За замовчуванням</string>
     <string name="vs_soc_custom">Власне значення</string>
     <string name="vs_soc_preset">Готовий набір</string>
     <string name="vs_soc_preset_title">Виберіть чип</string>

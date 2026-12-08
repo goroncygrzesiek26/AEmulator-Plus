@@ -562,7 +562,7 @@
     <string name="vs_soc">სტუმარისათვის დეკლარირებული ჩიპი (SoC)</string>
     <string name="vs_soc_sub">იწერება /proc/cpuinfo და /sys/devices/soc0-ში, აგრეთვე ro.board.platform (Android-ის ყველა ვერსია) და ro.soc.model / ro.soc.manufacturer (Android 12+) ატრიბუტებში. ბირთვების რაოდენობა და CPU-ს სიხშირეები ამას მიჰყვება. ამოქმედდება სრული გადაგეშვაზე.</string>
     <string name="vs_soc_default">ნაგულისხმევი (%1$s)</string>
-    <string name="vs_soc_host">ეს მოწყობილობა (ეს ტელეფონი)</string>
+    <string name="vs_soc_host">ნაგულისხმევი</string>
     <string name="vs_soc_custom">მიუთითო</string>
     <string name="vs_soc_preset">მზად ნაკრები</string>
     <string name="vs_soc_preset_title">აირჩიეთ ჩიპი</string>

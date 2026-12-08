@@ -554,7 +554,7 @@
     <string name="vs_soc">ชิป (SoC) ที่ประกาศให้เกสต์</string>
     <string name="vs_soc_sub">เขียนลง /proc/cpuinfo และ /sys/devices/soc0 รวมถึงพร็อพเพอร์ตี้ ro.board.platform (แอนดรอยด์ทุกเวอร์ชัน) และ ro.soc.model / ro.soc.manufacturer (แอนดรอยด์ 12+) จำนวนคอร์และความถี่ซีพียูขึ้นกับค่านี้ มีผลหลังรีสตาร์ตเครื่องเสมือนแบบเต็ม</string>
     <string name="vs_soc_default">ค่าเริ่มต้น (%1$s)</string>
-    <string name="vs_soc_host">อุปกรณ์นี้ (โทรศัพท์นี้)</string>
+    <string name="vs_soc_host">ค่าเริ่มต้น</string>
     <string name="vs_soc_custom">กำหนดเอง</string>
     <string name="vs_soc_preset">ชุดสำเร็จรูป</string>
     <string name="vs_soc_preset_title">เลือกชิป</string>

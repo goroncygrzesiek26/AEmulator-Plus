@@ -562,7 +562,7 @@
     <string name="vs_soc">গেস্টকে জানানো চিপ (SoC)</string>
     <string name="vs_soc_sub">/proc/cpuinfo ও /sys/devices/soc0-এ, এবং ro.board.platform (সব Android সংস্করণ) ও ro.soc.model / ro.soc.manufacturer (Android 12+) প্রপার্টিতে লেখা হয়। কোর সংখ্যা ও CPU ফ্রিকোয়েন্সি এটি অনুসরণ করে। ভার্চুয়াল মেশিনের পূর্ণ রিস্টার্টের পরে কার্যকর হবে।</string>
     <string name="vs_soc_default">ডিফল্ট (%1$s)</string>
-    <string name="vs_soc_host">এই ডিভাইস (এই ফোন)</string>
+    <string name="vs_soc_host">ডিফল্ট</string>
     <string name="vs_soc_custom">কাস্টম</string>
     <string name="vs_soc_preset">প্রস্তুত সেট</string>
     <string name="vs_soc_preset_title">চিপ বেছে নিন</string>

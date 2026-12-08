@@ -554,7 +554,7 @@
     <string name="vs_soc">Chip (SoC) informado ao convidado</string>
     <string name="vs_soc_sub">É gravado em /proc/cpuinfo e /sys/devices/soc0, e nas propriedades ro.board.platform (todas as versões do Android) e ro.soc.model / ro.soc.manufacturer (Android 12+). O número de núcleos e as frequências de CPU o seguem. Vale após uma reinicialização completa da máquina virtual.</string>
     <string name="vs_soc_default">Padrão (%1$s)</string>
-    <string name="vs_soc_host">Este dispositivo (este celular)</string>
+    <string name="vs_soc_host">Padrão</string>
     <string name="vs_soc_custom">Personalizado</string>
     <string name="vs_soc_preset">Conjunto pronto</string>
     <string name="vs_soc_preset_title">Escolha um chip</string>

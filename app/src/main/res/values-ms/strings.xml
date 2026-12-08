@@ -554,7 +554,7 @@
     <string name="vs_soc">Cip (SoC) yang dilaporkan kepada tetamu</string>
     <string name="vs_soc_sub">Ditulis ke /proc/cpuinfo dan /sys/devices/soc0, serta sifat ro.board.platform (semua versi Android) dan ro.soc.model / ro.soc.manufacturer (Android 12+). Bilangan teras dan frekuensi CPU mengikutinya. Berkuat kuasa selepas mula semula penuh mesin maya.</string>
     <string name="vs_soc_default">Lalai (%1$s)</string>
-    <string name="vs_soc_host">Peranti ini (telefon ini)</string>
+    <string name="vs_soc_host">Lalai</string>
     <string name="vs_soc_custom">Tersuai</string>
     <string name="vs_soc_preset">Set sedia</string>
     <string name="vs_soc_preset_title">Pilih cip</string>

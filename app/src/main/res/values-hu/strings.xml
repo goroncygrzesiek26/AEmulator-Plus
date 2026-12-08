@@ -563,7 +563,7 @@
     <string name="vs_soc">A vendégnek jelentett lapka (SoC)</string>
     <string name="vs_soc_sub">A /proc/cpuinfo és a /sys/devices/soc0 fájlba, valamint a ro.board.platform (mindegyik Android-verzió) és a ro.soc.model / ro.soc.manufacturer (Android 12+) attribútumba íródik. A magok száma és a CPU-frekvenciák ehhez igazodnak. A virtuális gép teljes újraindítása után lép életbe.</string>
     <string name="vs_soc_default">Alapértelmezett (%1$s)</string>
-    <string name="vs_soc_host">Ezen eszköz (ez a telefon)</string>
+    <string name="vs_soc_host">Alapértelmezett</string>
     <string name="vs_soc_custom">Egyéni</string>
     <string name="vs_soc_preset">Kész készlet</string>
     <string name="vs_soc_preset_title">Válassz lapkát</string>

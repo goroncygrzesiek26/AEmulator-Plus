@@ -554,7 +554,7 @@
     <string name="vs_soc">게스트에 보고할 칩(SoC)</string>
     <string name="vs_soc_sub">/proc/cpuinfo, /sys/devices/soc0, 그리고 속성 ro.board.platform(모든 Android 버전)과 ro.soc.model / ro.soc.manufacturer(Android 12+)에 기록됩니다. 코어 수와 CPU 주파수도 이를 따릅니다. VM 전체 재시작 후 적용됩니다.</string>
     <string name="vs_soc_default">기본(%1$s)</string>
-    <string name="vs_soc_host">본체(이 휴대폰)</string>
+    <string name="vs_soc_host">기본</string>
     <string name="vs_soc_custom">사용자 지정</string>
     <string name="vs_soc_preset">프리셋</string>
     <string name="vs_soc_preset_title">칩 선택</string>

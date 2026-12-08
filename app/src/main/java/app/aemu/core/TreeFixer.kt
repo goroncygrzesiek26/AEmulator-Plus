@@ -234,6 +234,41 @@ class TreeFixer(
      * Taking the write bit away makes such writes fail harmlessly; ImageStore.wipe gives it back before deleting.
      */
     /**
+     * Added for AEmulator Plus (2026-12-08). Dalvik (Android 4.x and older) MediaTek firmware: [MtkNativeCheckPatch] makes
+     * com.mediatek.common.jpe.NativeCheck.checkMtk() return at once. Its native half (libnativecheck-jni.so, MediaTek's "DRVB" pattern
+     * check) can only pass on a real MediaTek chip: it logs "CRE_PATTER_2 verify fail", poisons the heap with 0xddeeaadd and checkMtk() throws
+     * "error - not mtk", so the settings provider never starts and system_server ends with zygote (exit 137). Reporting the right chip
+     * (see [SocProfiles.firmwareChipId]) does not help: the check is not a property test. Runs at every start (idempotent). The stock jar
+     * is kept once as system/.aemu-parked/system#framework#<jar>.orig and a patched jar is only ever derived from it; the dalvik-cache copy
+     * of the jar's dex is dropped when the jar changes (the runtime optimizes it again on the next start).
+     */
+    private fun mtkNativeCheckGuard() = runCatching {
+        if (img.api > 20) return@runCatching
+        for (name in MtkNativeCheckPatch.JAR_NAMES) {
+            val jar = listOf("system/framework/$name", "system/system/framework/$name").map { File(root, it) }.firstOrNull { it.isFile } ?: continue
+            val backup = File(root, "system/.aemu-parked/system#framework#$name.orig")
+            val cache = File(root, "data/dalvik-cache/system@framework@$name@classes.dex")
+            if (backup.isFile && !MtkNativeCheckPatch.isStockPlusPatch(jar, backup)) {
+                backup.copyTo(jar, overwrite = true)
+                Os.chmod(jar.path, 0b110_100_100)
+                cache.delete()
+                log("mtk: $name was edited by something else, restored to the stock one")
+            }
+            val r = MtkNativeCheckPatch.patchJar(jar, backup)
+            when (r.outcome) {
+                WatchdogPatch.Outcome.PATCHED -> {
+                    Os.chmod(jar.path, 0b110_100_100)
+                    cache.delete()
+                    log("mtk: $name patched, NativeCheck.checkMtk() returns at once (MediaTek's DRVB chip check cannot pass here)")
+                }
+                WatchdogPatch.Outcome.ALREADY -> log("mtk: $name is already patched")
+                WatchdogPatch.Outcome.ABSENT -> {}
+                WatchdogPatch.Outcome.UNEXPECTED -> log("mtk: $name has NativeCheck, but not the code this patch knows (${r.detail}), left as is")
+            }
+        }
+    }.onFailure { log("mtk: NativeCheck patch failed: ${it.message}") }
+
+    /**
      * The framework's precompiled code has no other copy (the jars are stripped), and on the native engine of a release
      * before 10 it disappears from a container after a day, a week: system/framework/oat/arm is found empty while the boot
      * images next to it are intact, and system_server dies in the class loader ("No original dex files found"). Whatever
@@ -8124,6 +8159,7 @@ class TreeFixer(
         launcherProximityGuard()
         systemWatchdogGuard()
         keyguardSecureGuard()
+        mtkNativeCheckGuard()
         amsStartRunningGuard()
         dropGnssHal()
         libRsUploadGuard()
@@ -8169,11 +8205,26 @@ class TreeFixer(
     /** guest path of the cpuinfo file libaemushim serves for /proc/cpuinfo (the same file the Tango Settings patch reads) */
     private val CPUINFO_ALIAS = "/data/.cpuinf"
 
+    /**
+     * Modified for AEmulator Plus (2026-12-08). The chip id to resolve. A chip the user picked (a preset or the custom chip) is always
+     * used as it is. Only "Default" (blank, or the "host" an older version stored for the entry now called Default) is decided here: on a
+     * MediaTek firmware the chip it is built for, because MediaTek's NativeCheck refuses any other maker; otherwise left blank (a Tango
+     * image's Yellowstone, else the phone's own chip).
+     */
+    private fun chosenSoc(tango: Boolean): String {
+        val set = img.settings.soc
+        if (set.isNotEmpty() && set != SocProfiles.HOST) return set
+        if (tango) return ""
+        return SocProfiles.firmwareChipId(root).orEmpty()
+    }
+
     internal val soc: SocResolved by lazy {
         val tango = SocProfiles.isTangoTree(root, img.model, img.name)
         // (a 64-bit kernel shows a 32-bit program the ARMv7-compatible layout of the file, a 64-bit one the AArch64 layout)
-        SocProfiles.resolve(img.settings.soc, img.settings.socCustom, tango, !img.abi.contains("64"), img.api, SocHost)
-            .also { log("soc: reporting ${it.label} (${it.cpuCount} cores${if (tango && img.settings.soc.isEmpty()) ", Project Tango default" else ""})") }
+        val pick = chosenSoc(tango)
+        val byDefault = img.settings.soc.isEmpty() || img.settings.soc == SocProfiles.HOST
+        SocProfiles.resolve(pick, img.settings.socCustom, tango, !img.abi.contains("64"), img.api, SocHost)
+            .also { log("soc: reporting ${it.label} (${it.cpuCount} cores${if (tango && byDefault) ", Project Tango default" else if (byDefault && pick.isNotEmpty()) ", Default: the chip this firmware is built for" else ""})") }
             .also {
                 // Added for AEmulator Plus (2026-12-04): the host CPU's ARMv8.1 / 8.2 extensions, because an Android 17 tree is built for them
                 HostKernel.version()?.let { k -> HostKernel.floorFor(img.api)?.let { f -> if (HostKernel.olderThan(k, f)) log("host kernel $k is older than the common kernel of Android ${img.api}: the 64-bit guest is shown $f (a kernel set in the VM settings always wins)") } }

@@ -565,7 +565,7 @@
     <string name="vs_soc">Chip (SoC) declarat invitatului</string>
     <string name="vs_soc_sub">Este scris în /proc/cpuinfo și /sys/devices/soc0 și în proprietățile ro.board.platform (toate versiunile Android) și ro.soc.model / ro.soc.manufacturer (Android 12+). Numărul de nuclee și frecvențele CPU îl urmează. Se aplică după o repornire completă a mașinii virtuale.</string>
     <string name="vs_soc_default">Implicit (%1$s)</string>
-    <string name="vs_soc_host">Acest dispozitiv (acest telefon)</string>
+    <string name="vs_soc_host">Implicit</string>
     <string name="vs_soc_custom">Personalizat</string>
     <string name="vs_soc_preset">Set gata făcut</string>
     <string name="vs_soc_preset_title">Alege un chip</string>

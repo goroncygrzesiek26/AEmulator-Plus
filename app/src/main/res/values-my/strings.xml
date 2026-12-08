@@ -561,7 +561,7 @@
     <string name="vs_soc">ဧည့်သည်ထံ ကြေညာသည့် ချစ်ပ် (SoC)</string>
     <string name="vs_soc_sub">/proc/cpuinfo နှင့် /sys/devices/soc0 ထဲသို့လည်းကောင်း၊ ro.board.platform (Android ဗားရှင်းအားလုံး) နှင့် ro.soc.model / ro.soc.manufacturer (Android 12+) ဂုဏ်သတ္တိများထဲသို့လည်းကောင်း ရေးသည်။ ကိုးခ ဦးရေနှင့် CPU ကြိမ်နှုန်းများ ယင်းကို လိုက်နာသည်။ ဗားချွဲစက် အပြည့်အဝ ပြန်စတင်ပြီးနောက် သက်ရောက်မည်။</string>
     <string name="vs_soc_default">မူရင်း (%1$s)</string>
-    <string name="vs_soc_host">ဤစက်ပစ္စည်း (ဤဖုန်း)</string>
+    <string name="vs_soc_host">မူရင်း</string>
     <string name="vs_soc_custom">စိတ်ကြိုက်</string>
     <string name="vs_soc_preset">အဆင်သင့် အစု</string>
     <string name="vs_soc_preset_title">ချစ်ပ် ရွေးပါ</string>

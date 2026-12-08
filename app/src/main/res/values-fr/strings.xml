@@ -554,7 +554,7 @@
     <string name="vs_soc">Puce (SoC) annoncée à l’invité</string>
     <string name="vs_soc_sub">Écrite dans /proc/cpuinfo et /sys/devices/soc0, ainsi que dans les propriétés ro.board.platform (toutes les versions d’Android) et ro.soc.model / ro.soc.manufacturer (Android 12+). Le nombre de cœurs et les fréquences du processeur en dépendent. Prend effet après un redémarrage complet de la machine virtuelle.</string>
     <string name="vs_soc_default">Par défaut (%1$s)</string>
-    <string name="vs_soc_host">Cet appareil (ce téléphone)</string>
+    <string name="vs_soc_host">Par défaut</string>
     <string name="vs_soc_custom">Personnalisée</string>
     <string name="vs_soc_preset">Jeu prêt à l’emploi</string>
     <string name="vs_soc_preset_title">Choisir une puce</string>

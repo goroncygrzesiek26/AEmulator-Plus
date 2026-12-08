@@ -194,7 +194,7 @@ data class VmSettings(
     /**
      * Added for AEmulator Plus (2026-11-19). The chip the guest reports (see [SocProfiles]): in /proc/cpuinfo, in
      * /sys/devices/soc0, ro.board.platform and (Android 12+) ro.soc.model / ro.soc.manufacturer. Blank = the image's default
-     * (Yellowstone on a Project Tango image, the phone's own chip on any other), a preset id, "host" or "custom".
+     * (Yellowstone on a Project Tango image, the phone's own chip on any other), a preset id, "custom"; blank or an old "host" is Default.
      * Applies at the next full VM boot.
      */
     val soc: String = "",

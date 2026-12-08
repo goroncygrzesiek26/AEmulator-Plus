@@ -554,7 +554,7 @@
     <string name="vs_soc">الشريحة (SoC) المُعلنة للضيف</string>
     <string name="vs_soc_sub">تُكتب في /proc/cpuinfo و/sys/devices/soc0، وفي الخصائص ro.board.platform (كل إصدارات أندرويد) وro.soc.model / ro.soc.manufacturer (أندرويد 12+). يتبعها عدد الأنوية وترددات المعالج. يسري بعد إعادة تشغيل كاملة للجهاز الافتراضي.</string>
     <string name="vs_soc_default">افتراضي (%1$s)</string>
-    <string name="vs_soc_host">هذا الجهاز (هذا الهاتف)</string>
+    <string name="vs_soc_host">افتراضي</string>
     <string name="vs_soc_custom">مخصص</string>
     <string name="vs_soc_preset">مجموعة جاهزة</string>
     <string name="vs_soc_preset_title">اختر شريحة</string>

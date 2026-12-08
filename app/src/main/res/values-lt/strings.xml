@@ -566,7 +566,7 @@
     <string name="vs_soc">Svečiui pranešamas lustas (SoC)</string>
     <string name="vs_soc_sub">Rašoma į /proc/cpuinfo ir /sys/devices/soc0 bei ypatybes ro.board.platform (visos Android versijos) ir ro.soc.model / ro.soc.manufacturer (Android 12+). Branduolių skaičius ir CPU dažniai jo laikosi. Įsigalioja visiškai perkrovus virtualią mašiną.</string>
     <string name="vs_soc_default">Numatytasis (%1$s)</string>
-    <string name="vs_soc_host">Šis įrenginys (šis telefonas)</string>
+    <string name="vs_soc_host">Numatytasis</string>
     <string name="vs_soc_custom">Pasirinktinis</string>
     <string name="vs_soc_preset">Paruoštas rinkinys</string>
     <string name="vs_soc_preset_title">Pasirinkite lustą</string>

@@ -554,7 +554,7 @@
     <string name="vs_soc">गेस्ट को बताया गया चिप (SoC)</string>
     <string name="vs_soc_sub">/proc/cpuinfo और /sys/devices/soc0 में, तथा प्रॉपर्टी ro.board.platform (सभी Android संस्करण) और ro.soc.model / ro.soc.manufacturer (Android 12+) में लिखा जाता है। कोर की संख्या और CPU आवृत्तियाँ इसी पर निर्भर हैं। वर्चुअल मशीन के पूर्ण रीस्टार्ट के बाद लागू होता है।</string>
     <string name="vs_soc_default">डिफ़ॉल्ट (%1$s)</string>
-    <string name="vs_soc_host">यह डिवाइस (यह फ़ोन)</string>
+    <string name="vs_soc_host">डिफ़ॉल्ट</string>
     <string name="vs_soc_custom">कस्टम</string>
     <string name="vs_soc_preset">तैयार सेट</string>
     <string name="vs_soc_preset_title">चिप चुनें</string>

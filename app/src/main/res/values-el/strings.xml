@@ -563,7 +563,7 @@
     <string name="vs_soc">Chip (SoC) που δηλώνεται στον guest</string>
     <string name="vs_soc_sub">Γράφεται στο /proc/cpuinfo και στο /sys/devices/soc0, καθώς και στις ιδιότητες ro.board.platform (όλες οι εκδόσεις Android) και ro.soc.model / ro.soc.manufacturer (Android 12+). Ο αριθμός πυρήνων και οι συχνότητες CPU το ακολουθούν. Ισχύει μετά από πλήρη επανεκκίνηση της εικονικής μηχανής.</string>
     <string name="vs_soc_default">Προεπιλογή (%1$s)</string>
-    <string name="vs_soc_host">Αυτή η συσκευή (αυτό το τηλέφωνο)</string>
+    <string name="vs_soc_host">Προεπιλογή</string>
     <string name="vs_soc_custom">Προσαρμοσμένο</string>
     <string name="vs_soc_preset">Έτοιμο σύνολο</string>
     <string name="vs_soc_preset_title">Επιλέξτε chip</string>

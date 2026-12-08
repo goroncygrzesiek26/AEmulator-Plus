@@ -554,7 +554,7 @@
     <string name="vs_soc">Chip (SoC) khai báo cho khách</string>
     <string name="vs_soc_sub">Được ghi vào /proc/cpuinfo và /sys/devices/soc0, cùng các thuộc tính ro.board.platform (mọi phiên bản Android) và ro.soc.model / ro.soc.manufacturer (Android 12+). Số nhân và tần số CPU theo đó. Có hiệu lực sau khi khởi động lại đầy đủ máy ảo.</string>
     <string name="vs_soc_default">Mặc định (%1$s)</string>
-    <string name="vs_soc_host">Thiết bị này (điện thoại này)</string>
+    <string name="vs_soc_host">Mặc định</string>
     <string name="vs_soc_custom">Tùy chỉnh</string>
     <string name="vs_soc_preset">Bộ có sẵn</string>
     <string name="vs_soc_preset_title">Chọn chip</string>

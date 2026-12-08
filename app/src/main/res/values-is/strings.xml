@@ -561,7 +561,7 @@
     <string name="vs_soc">Kubbur (SoC) sem gesturinn sér</string>
     <string name="vs_soc_sub">Skrifað í /proc/cpuinfo og /sys/devices/soc0 og í eiginleikana ro.board.platform (allar Android-útgáfur) og ro.soc.model / ro.soc.manufacturer (Android 12+). Fjöldi kjarna og CPU-tíðni fylgja honum. Gildir eftir fulla endurræsingu sýndarvélarinnar.</string>
     <string name="vs_soc_default">Sjálfgefið (%1$s)</string>
-    <string name="vs_soc_host">Þetta tæki (þessi sími)</string>
+    <string name="vs_soc_host">Sjálfgefið</string>
     <string name="vs_soc_custom">Eigið</string>
     <string name="vs_soc_preset">Tilbúið safn</string>
     <string name="vs_soc_preset_title">Veldu kubb</string>

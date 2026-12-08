@@ -565,7 +565,7 @@
     <string name="vs_soc">Чип (SoC) који гост види</string>
     <string name="vs_soc_sub">Уписује се у /proc/cpuinfo и /sys/devices/soc0 и у својства ro.board.platform (свака верзија Android-а) и ro.soc.model / ro.soc.manufacturer (Android 12+). Број језгара и фреквенције CPU-а га прате. Примењује се после пуног поновног покретања виртуелне машине.</string>
     <string name="vs_soc_default">Подразумевано (%1$s)</string>
-    <string name="vs_soc_host">Овај уређај (овај телефон)</string>
+    <string name="vs_soc_host">Подразумевано</string>
     <string name="vs_soc_custom">Сопствено</string>
     <string name="vs_soc_preset">Готов сет</string>
     <string name="vs_soc_preset_title">Изаберите чип</string>

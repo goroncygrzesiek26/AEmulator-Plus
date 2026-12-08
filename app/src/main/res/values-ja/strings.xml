@@ -554,7 +554,7 @@
     <string name="vs_soc">ゲストに報告するチップ（SoC）</string>
     <string name="vs_soc_sub">/proc/cpuinfo、/sys/devices/soc0、およびプロパティ ro.board.platform（すべての Android）と ro.soc.model / ro.soc.manufacturer（Android 12 以降）に書き込みます。コア数と CPU 周波数もこれに従います。VM の完全再起動後に反映されます。</string>
     <string name="vs_soc_default">既定（%1$s）</string>
-    <string name="vs_soc_host">本体（このスマホ）</string>
+    <string name="vs_soc_host">既定</string>
     <string name="vs_soc_custom">カスタム</string>
     <string name="vs_soc_preset">プリセット</string>
     <string name="vs_soc_preset_title">チップを選択</string>

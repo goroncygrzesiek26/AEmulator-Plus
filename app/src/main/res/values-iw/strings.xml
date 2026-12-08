@@ -564,7 +564,7 @@
     <string name="vs_soc">השבב (SoC) שמוצהר לאורח</string>
     <string name="vs_soc_sub">נכתב אל /proc/cpuinfo ואל /sys/devices/soc0, ואל המאפיינים ro.board.platform (כל גרסאות אנדרואיד) ו-ro.soc.model / ro.soc.manufacturer (אנדרואיד 12+). מספר הליבות ותדרי המעבד נגזרים ממנו. נכנס לתוקף לאחר הפעלה מחדש מלאה של המכונה הווירטואלית.</string>
     <string name="vs_soc_default">ברירת מחדל (%1$s)</string>
-    <string name="vs_soc_host">המכשיר הזה (הטלפון הזה)</string>
+    <string name="vs_soc_host">ברירת מחדל</string>
     <string name="vs_soc_custom">מותאם אישית</string>
     <string name="vs_soc_preset">סט מוכן</string>
     <string name="vs_soc_preset_title">בחר שבב</string>

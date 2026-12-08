@@ -554,7 +554,7 @@
     <string name="vs_soc">مہمان کو بتایا گیا چپ (SoC)</string>
     <string name="vs_soc_sub">/proc/cpuinfo اور /sys/devices/soc0 میں، اور خصوصیات ro.board.platform (اینڈرائیڈ کی تمام ورژنز) اور ro.soc.model / ro.soc.manufacturer (اینڈرائیڈ 12+) میں لکھا جاتا ہے۔ کورز کی تعداد اور CPU فریکوئنسیاں اسی کے تابع ہیں۔ ورچوئل مشین کی مکمل ری اسٹارٹ کے بعد لاگو ہوگا۔</string>
     <string name="vs_soc_default">طے شدہ (%1$s)</string>
-    <string name="vs_soc_host">یہ ڈیوائس (یہ فون)</string>
+    <string name="vs_soc_host">طے شدہ</string>
     <string name="vs_soc_custom">حسبِ ضرورت</string>
     <string name="vs_soc_preset">تیار سیٹ</string>
     <string name="vs_soc_preset_title">چپ منتخب کریں</string>

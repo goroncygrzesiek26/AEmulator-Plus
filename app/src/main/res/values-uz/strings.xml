@@ -565,7 +565,7 @@
     <string name="vs_soc">Mehmonga e’lon qilinadigan chip (SoC)</string>
     <string name="vs_soc_sub">/proc/cpuinfo va /sys/devices/soc0 ga, shuningdek ro.board.platform (barcha Android versiyalari) va ro.soc.model / ro.soc.manufacturer (Android 12+) xossalariga yoziladi. Yadro soni va CPU chastotalari unga ergashadi. Virtual mashinani to‘liq qayta ishga tushirgandan keyin kuchga kiradi.</string>
     <string name="vs_soc_default">Standart (%1$s)</string>
-    <string name="vs_soc_host">Ushbu qurilma (ushbu telefon)</string>
+    <string name="vs_soc_host">Standart</string>
     <string name="vs_soc_custom">O‘zimniki</string>
     <string name="vs_soc_preset">Tayyor to‘plam</string>
     <string name="vs_soc_preset_title">Chip tanlang</string>

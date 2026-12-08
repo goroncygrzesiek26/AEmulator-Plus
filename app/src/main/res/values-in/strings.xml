@@ -554,7 +554,7 @@
     <string name="vs_soc">Chip (SoC) yang dilaporkan ke tamu</string>
     <string name="vs_soc_sub">Ditulis ke /proc/cpuinfo dan /sys/devices/soc0, serta properti ro.board.platform (semua versi Android) dan ro.soc.model / ro.soc.manufacturer (Android 12+). Jumlah inti dan frekuensi CPU mengikutinya. Berlaku setelah mulai ulang penuh mesin virtual.</string>
     <string name="vs_soc_default">Bawaan (%1$s)</string>
-    <string name="vs_soc_host">Perangkat ini (ponsel ini)</string>
+    <string name="vs_soc_host">Bawaan</string>
     <string name="vs_soc_custom">Khusus</string>
     <string name="vs_soc_preset">Set siap pakai</string>
     <string name="vs_soc_preset_title">Pilih chip</string>

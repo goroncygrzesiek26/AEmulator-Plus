@@ -534,7 +534,7 @@
     <string name="vs_soc">Chip (SoC) reported to the guest</string>
     <string name="vs_soc_sub">Written to /proc/cpuinfo and /sys/devices/soc0, and to the properties ro.board.platform (every Android version) and ro.soc.model / ro.soc.manufacturer (Android 12+). The core count and CPU frequencies follow it. Takes effect after a full VM restart.</string>
     <string name="vs_soc_default">Default (%1$s)</string>
-    <string name="vs_soc_host">Host (this phone)</string>
+    <string name="vs_soc_host">Default</string>
     <string name="vs_soc_custom">Custom</string>
     <string name="vs_soc_preset">Preset</string>
     <string name="vs_soc_preset_title">Choose a chip</string>

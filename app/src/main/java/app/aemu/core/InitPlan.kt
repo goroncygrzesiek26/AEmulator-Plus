@@ -377,7 +377,7 @@ object InitPlan {
         // running thread of the whole guest (~60% of a core) and wrote ~1.8 million log lines in two minutes (a 1.3 GB
         // dev/log/main), so system_server never got to finish SurfaceFlinger's start (Android 2.3 MT6575, 2026-11-18).
         // Nothing waits for it: the callers (mediaserver, camera HAL) fall back when the driver is missing.
-        "mdpd",
+        "mdpd", "dpfd",
         // mountd (1.0-1.5): cannot mount a block device here; the host answers on its socket instead (VoldStub)
         "mountd",
         "ueventd", "vold", "rild", "ril-daemon", "adbd", "debuggerd", "debuggerd64", "console", "dbus", "bluetoothd",
@@ -388,7 +388,7 @@ object InitPlan {
         "rmt_storage", "qmuxd", "netmgrd", "thermald", "mpdecision", "thermal-engine", "time_daemon", "diag", "common_time", "tf_daemon",
     )
     private val SKIP_BIN = setOf(
-        "logwrapper", "aal", "mdpd", "sh", "rild", "vold", "wpa_supplicant", "dhcpcd", "bluetoothd", "hciattach", "btld", "adbd",
+        "logwrapper", "aal", "mdpd", "dpfd", "sh", "rild", "vold", "wpa_supplicant", "dhcpcd", "bluetoothd", "hciattach", "btld", "adbd",
         "sdcard", "gpsd", "gps", "akmd", "orientationd", "geomagneticd", "sensor", "charging", "playlpm", "lpm", "lpmkey", "bootanimation",
         "rmt_storage", "qmuxd", "netmgrd", "thermald", "mpdecision", "thermal-engine", "fm_", "wifi", "wifi_", "gps_", "hostapd", "mediaserver",
         "common_time", "tf_daemon", "drexe", "npsmobex", "immvibed", "cbd", "smdexe", "ddexe", "mdm_helper", "rilproxy",

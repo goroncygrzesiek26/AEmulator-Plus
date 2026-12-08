@@ -565,7 +565,7 @@
     <string name="vs_soc">Чипе (SoC), ки ба меҳмон эълон мешавад</string>
     <string name="vs_soc_sub">Дар /proc/cpuinfo ва /sys/devices/soc0, инчунин дар хосиятҳои ro.board.platform (ҳамаи нусхаҳои Android) ва ro.soc.model / ro.soc.manufacturer (Android 12+) навишта мешавад. Шумораи ядроҳо ва басомадҳои CPU ба он тобеъанд. Пас аз оғозкунии пурраи мошини виртуалӣ мавриди амал қарор мегирад.</string>
     <string name="vs_soc_default">Пешфарз (%1$s)</string>
-    <string name="vs_soc_host">Ин дастгоҳ (ин телефон)</string>
+    <string name="vs_soc_host">Пешфарз</string>
     <string name="vs_soc_custom">Худӣ</string>
     <string name="vs_soc_preset">Маҷмӯи омода</string>
     <string name="vs_soc_preset_title">Чипро интихоб кунед</string>

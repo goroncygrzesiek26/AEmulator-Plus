@@ -562,7 +562,7 @@
     <string name="vs_soc">Çipi (SoC) që shfaqet mysafirit</string>
     <string name="vs_soc_sub">Shkruhet në /proc/cpuinfo dhe /sys/devices/soc0, dhe në vetitë ro.board.platform (çdo version Android) dhe ro.soc.model / ro.soc.manufacturer (Android 12+). Numri i bërthamave dhe frekuencat e CPU-së e ndjekin. Zbatohet pas rinisjes së plotë të makinës virtuale.</string>
     <string name="vs_soc_default">Parazgjedhur (%1$s)</string>
-    <string name="vs_soc_host">Kjo pajisje (ky telefon)</string>
+    <string name="vs_soc_host">Parazgjedhur</string>
     <string name="vs_soc_custom">Vetjak</string>
     <string name="vs_soc_preset">Grup i gatshëm</string>
     <string name="vs_soc_preset_title">Zgjidhni çip</string>

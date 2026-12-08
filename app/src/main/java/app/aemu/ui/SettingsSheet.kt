@@ -1225,8 +1225,8 @@ private fun NetworkTypePicker(tech: Int, api: Int, cdma: Boolean, lteOnCdma: Boo
 
 /**
  * Added for AEmulator Plus (2026-11-19). The chip the guest reports. A three-item menu: Preset (opens a window with every chip
- * of the image's instruction set, see [SocPresetTable]), Custom (every value editable) and Host (the phone's own chip). Blank
- * (the stored default) is Yellowstone on a Project Tango image and the host's chip on any other. See [SocProfiles].
+ * of the image's instruction set, see [SocPresetTable]), Custom (every value editable) and Default (blank: Yellowstone on a Project Tango
+ * image, the chip a MediaTek firmware is built for, else the phone's own chip; a chip picked here always wins). See [SocProfiles].
  */
 @Composable
 private fun SocPicker(img: GuestImage, s: VmSettings, set: (VmSettings) -> Unit) {
@@ -1237,6 +1237,8 @@ private fun SocPicker(img: GuestImage, s: VmSettings, set: (VmSettings) -> Unit)
     var window by remember { mutableStateOf(false) }
     val id = SocProfiles.effectiveId(s.soc, tango, isa)
     val isHost = id == SocProfiles.HOST
+    // blank, or the "host" an older version stored for the entry that is now called Default
+    val socBlank = s.soc.isEmpty() || s.soc == SocProfiles.HOST
     val isCustom = id == SocProfiles.CUSTOM
     val tangoDefault = stringResource(R.string.vs_soc_default, SocProfiles.YELLOWSTONE_SPEC.label)
     val modeLabel = stringResource(when { isHost -> R.string.vs_soc_host; isCustom -> R.string.vs_soc_custom; else -> R.string.vs_soc_preset })
@@ -1263,14 +1265,14 @@ private fun SocPicker(img: GuestImage, s: VmSettings, set: (VmSettings) -> Unit)
                 text = { Text(stringResource(R.string.vs_soc_custom), fontWeight = if (isCustom) FontWeight.Bold else null) },
                 onClick = { open = false; set(s.copy(soc = SocProfiles.CUSTOM, socCustom = seed())) })
             DropdownMenuItem(
-                text = { Text(stringResource(R.string.vs_soc_host), fontWeight = if (isHost) FontWeight.Bold else null) },
-                onClick = { open = false; set(s.copy(soc = SocProfiles.HOST)) })
+                text = { Text(stringResource(R.string.vs_soc_host), fontWeight = if (socBlank) FontWeight.Bold else null) },
+                onClick = { open = false; set(s.copy(soc = SocProfiles.DEFAULT)) })
         }
     }
     if (!isHost && !isCustom) {
         // the chip now in force, in one line, and the way to the window again
         val shown = when {
-            s.soc.isEmpty() && tango -> tangoDefault
+            socBlank && tango -> tangoDefault
             else -> SocProfiles.label(id, s.socCustom)
         }
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
@@ -1283,9 +1285,9 @@ private fun SocPicker(img: GuestImage, s: VmSettings, set: (VmSettings) -> Unit)
         Text(stringResource(R.string.vs_soc_gpu_off), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
     if (window) SocPresetWindow(
         presets = SocProfiles.presetsFor(isa),
-        selected = if (!isHost && !isCustom && s.soc.isNotEmpty()) id else null,
+        selected = if (!isHost && !isCustom && !socBlank) id else null,
         tangoDefault = if (tango) tangoDefault else null,
-        tangoDefaultOn = tango && s.soc.isEmpty(),
+        tangoDefaultOn = tango && socBlank,
         onPick = { p -> window = false; set(s.copy(soc = p.id)) },
         onDefault = { window = false; set(s.copy(soc = SocProfiles.DEFAULT)) },
         onDismiss = { window = false },
