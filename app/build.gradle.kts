@@ -1,8 +1,8 @@
-import java.util.Properties
 import java.security.MessageDigest
 
 plugins {
-    id("com.android.application")
+    // NoveVM integration: the engine is consumed as a library by NovaVM's app module.
+    id("com.android.library")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
@@ -14,13 +14,6 @@ val copyLegalNotices = tasks.register<Copy>("copyLegalNotices") {
         rootProject.file("docs/build-source.md"), rootProject.file("docs/license-audit.md"))
     into(legalAssetsDir.map { it.dir("legal") })
 }
-
-// подпись релиза: keystore.properties в корне (в git не попадает, см. .gitignore);
-// без него релиз собирается неподписанным
-val signProps = Properties().apply {
-    rootProject.file("keystore.properties").takeIf { it.isFile }?.inputStream()?.use { load(it) }
-}
-val canSign = signProps.getProperty("storeFile")?.let { rootProject.file(it).isFile } == true
 
 // Engine guest files: every kernel carries its own copy of most of them (473 MB, 110 MB of it different, all stored
 // uncompressed because of their names). The APK gets each content once, compressed, as assets/blobs/<sha1>, plus
@@ -53,7 +46,6 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "app.aemu.plus" // Modified for AEmulator Plus, 2026-10-04: single variant, no clone
         minSdk = 26
         // 28: гостевые бинарники запускаются из каталога данных приложения (W^X для targetSdk>=29)
         //noinspection ExpiredTargetSdkVersion
@@ -63,25 +55,9 @@ android {
         ndk { abiFilters += listOf("arm64-v8a") }
     }
 
-    signingConfigs {
-        if (canSign) create("release") {
-            storeFile = rootProject.file(signProps.getProperty("storeFile"))
-            storePassword = signProps.getProperty("storePassword")
-            keyAlias = signProps.getProperty("keyAlias")
-            keyPassword = signProps.getProperty("keyPassword")
-        }
-    }
-
     buildTypes {
-        release {
-            isMinifyEnabled = false
-            if (canSign) signingConfig = signingConfigs.getByName("release")
-        }
-        debug {
-            applicationIdSuffix = ""
-            // тот же ключ, что у релиза: отладочная сборка ставится поверх без потери образов
-            if (canSign) signingConfig = signingConfigs.getByName("release")
-        }
+        release { isMinifyEnabled = false }
+        debug { isMinifyEnabled = false }
     }
 
     // skinAssets/skins: the device skin themes bundled with the app (see VmThemes.skins)
@@ -138,12 +114,3 @@ dependencies {
 
 tasks.named("preBuild") { dependsOn(copyLegalNotices) }
 
-tasks.register<Copy>("copyReleaseApks") {
-    dependsOn("assembleRelease")
-    val v = android.defaultConfig.versionName
-    from(layout.buildDirectory.dir("outputs/apk/release")) {
-        include("*.apk")
-        rename { "AEmulator-Plus-app.aemu.plus.apk" }
-    }
-    into(rootProject.layout.projectDirectory.dir("release-apks/$v"))
-}
