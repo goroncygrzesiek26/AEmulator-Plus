@@ -217,10 +217,12 @@ object InitPlan {
             // 8.0+: a service without a class is in none of the classes init starts (the WebView zygotes, which
             // system_server starts itself for the ABI of the WebView package)
             onDemand = api >= 26 && sv.cls == "default") }
+        // Added for AEmulator Plus (2026-12-04): see healthHalFallback
+        val extrasWithHealth = healthHalFallback(extras + out, root, api)?.let { extras + it } ?: extras
         // Treble (8.0+): the HALs are programs of their own (/vendor/bin/hw), and surfaceflinger, keystore and
         // system_server wait for the ones the vendor manifest lists: they go up right after the service managers
         // (Added 2026-11-18: Oplus's MMListService goes up with the HALs: audioserver asks for it for every playback thread)
-        val (mmList, extras2) = extras.partition { isOplusMmList(it.argv.first()) }
+        val (mmList, extras2) = extrasWithHealth.partition { isOplusMmList(it.argv.first()) }
         val (hals, rest) = extras2.partition { it.argv.first().substringBeforeLast('/').endsWith("/bin/hw") }
         val sf = out.indexOfFirst { it.name == "surfaceflinger" }.let { if (it < 0) out.size else it }
         out.addAll(sf, hals.map { it.copy(delayMs = 100, optional = false) })
@@ -243,6 +245,29 @@ object InitPlan {
         }
         // Samsung 2.x boot logo + sound (playlogos1 is a oneshot, so the filter above never picks it up)
         return BootMediaServices.withLegacyLogo(out, root, api)
+    }
+
+    /**
+     * Added for AEmulator Plus (2026-12-04). Android 17's BatteryService.onStart asks for the health HAL the vendor manifest declares
+     * (android.hardware.health.IHealth/default, AIDL) with waitForDeclaredService, which has no timeout, on system_server's main
+     * thread: "Waited one second for android.hardware.health.IHealth/default" for ever, the watchdog kills system_server after about
+     * a minute and zygote leaves with it (exit 137, OnePlus PLR110 / HyperOS 4.0, "WATCHDOG" stack: HealthServiceWrapperAidl.<init>
+     * from BatteryService.onStart). The firmware ships the program (android.hardware.health-service.example) and declares it, but
+     * nothing here ever started it: its init entry is not one of the services this plan picks up. Same cure as the thermal, vibrator
+     * and Wi-Fi HALs above: start the program when the tree has one and no health service is planned. It reads
+     * /sys/class/power_supply, which the engine keeps current (the host battery). Not a charger-mode or recovery variant.
+     */
+    internal fun healthHalFallback(planned: List<GuestService>, root: File, api: Int): GuestService? {
+        if (api < 29) return null
+        fun isHealth(base: String) = base.startsWith("android.hardware.health") || base.startsWith("vendor.lineage.health")
+        if (planned.any { isHealth(it.argv.firstOrNull()?.substringAfterLast('/').orEmpty()) }) return null
+        for (d in listOf("vendor/bin/hw", "system/vendor/bin/hw", "odm/bin/hw")) {
+            val f = File(root, d).listFiles()?.filter {
+                it.isFile && it.name.startsWith("android.hardware.health") && "charger" !in it.name && "recovery" !in it.name
+            }?.minWithOrNull(compareBy<File>({ !it.name.startsWith("android.hardware.health-service") }, { it.name })) ?: continue
+            return GuestService("vendor.health-default", listOf("/$d/${f.name}"), delayMs = 200, optional = true)
+        }
+        return null
     }
 
     /** Marvell's file monitor binder service, when the tree has the daemon and its library and nothing in [planned] runs it already */
