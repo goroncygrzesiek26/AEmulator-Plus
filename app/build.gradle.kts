@@ -47,11 +47,12 @@ android {
 
     defaultConfig {
         minSdk = 26
-        // 28: гостевые бинарники запускаются из каталога данных приложения (W^X для targetSdk>=29)
-        //noinspection ExpiredTargetSdkVersion
-        targetSdk = 28
-        versionCode = 320
-        versionName = "0.0.0.3.20" // <AEmulator base>.<Plus release>
+        // versionCode/targetSdk/applicationId are host-app concerns. NovaVM
+        // already targets SDK 28, which keeps guest executables W^X-compatible.
+        // Library modules cannot declare them, but engine code reads the
+        // generated fields, so provide them explicitly.
+        buildConfigField("String", "VERSION_NAME", "\"0.0.0.3.20\"")
+        buildConfigField("String", "APPLICATION_ID", "\"app.aemu.plus\"")
         ndk { abiFilters += listOf("arm64-v8a") }
     }
 
